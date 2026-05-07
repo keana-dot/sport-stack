@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SportStack — Find Your Perfect Streaming Plan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <nav>
+    <div class="nav-logo">SportStack</div>
+    <div class="nav-sub">Find your perfect sports streaming plan</div>
+  </nav>
+
+  <!-- HOME -->
+  <div id="screen-home" class="screen">
+    <div class="hero">
+      <div class="hero-icon">🏆</div>
+      <h1>Stop paying for sports<br>you can't even <span>find</span></h1>
+      <p>Sports streaming is fragmented across 10+ services. We'll tell you exactly what you need to watch your teams — and what it'll cost you.</p>
+
+      <div class="stat-row">
+        <div class="stat">
+          <strong>$1,000+</strong>
+          <span>cost to watch all NFL games</span>
+        </div>
+        <div class="stat">
+          <strong>10+</strong>
+          <span>apps needed for full NFL coverage</span>
+        </div>
+        <div class="stat">
+          <strong>2 min</strong>
+          <span>to build your plan</span>
+        </div>
+      </div>
+
+      <button class="btn-primary" onclick="showScreen('screen-sports')">Build My Plan →</button>
+    </div>
+  </div>
+
+  <!-- SPORT SELECTION -->
+  <div id="screen-sports" class="screen">
+    <div class="section">
+      <div class="section-header">
+        <h2>Which sports do you watch?</h2>
+        <p>Select all that apply — we'll find the services that cover them all.</p>
+      </div>
+
+      <div id="league-cards" class="league-grid"></div>
+
+      <button id="btn-to-teams" class="btn-primary btn-full" onclick="goToTeams()">Pick My Teams →</button>
+    </div>
+  </div>
+
+  <!-- TEAM SELECTION -->
+  <div id="screen-teams" class="screen">
+    <div class="section">
+      <div class="section-header">
+        <h2>Pick your teams</h2>
+        <p>Optional — helps us personalize your plan. Skip ahead if you want league-wide coverage.</p>
+      </div>
+
+      <div id="team-tabs" class="team-tabs"></div>
+      <div id="team-panel"></div>
+
+      <div class="team-nav">
+        <button class="btn-ghost" onclick="goToLeagues()">← Back</button>
+        <button class="btn-primary" onclick="goToResults()">See My Plan →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULTS -->
+  <div id="screen-results" class="screen">
+    <div class="results-header">
+      <div style="max-width:780px;margin:0 auto;">
+        <h2>Your SportStack</h2>
+        <div id="results-teams"></div>
+        <div class="cost-banner">
+          <div>
+            <div class="cost-main" id="monthly-total">—</div>
+            <div class="cost-annual" id="annual-total"></div>
+          </div>
+          <div id="vs-cable" class="vs-cable"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="results-body">
+
+      <div class="results-section">
+        <h3>Essential Services</h3>
+        <div id="results-essential"></div>
+      </div>
+
+      <div class="results-section hidden" id="rec-section">
+        <h3>Recommended Add-ons</h3>
+        <div id="results-recommended"></div>
+      </div>
+
+      <div id="extra-costs" class="results-section hidden"></div>
+
+      <div class="results-section">
+        <h3>Coverage Notes</h3>
+        <div id="league-notes"></div>
+      </div>
+
+      <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem;">
+        <button class="btn-ghost" onclick="showScreen('screen-sports')">← Start Over</button>
+        <button class="btn-ghost" onclick="showScreen('screen-teams')">← Change Teams</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
